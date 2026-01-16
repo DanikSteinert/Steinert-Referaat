@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Keemiatööstus: maailm, Euroopa ja Eesti — ülevaade</title>
+  <meta name="description" content="Üheleheküljeline veebileht referaadi teemal: keemiatööstus maailmas, Euroopas ja Eestis, NPM Silmet, trendid ning riskid." />
+
+  <style>
+    :root{
+      --bg:#070b18;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.56);
+      --border: rgba(255,255,255,.14);
+
+      --a:#7c5cff;   /* violet */
+      --b:#33d6ff;   /* cyan */
+      --c:#48d597;   /* green */
+      --d:#ffcc66;   /* amber */
+      --e:#ff6b6b;   /* red */
+
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --r:18px;
+      --r2:24px;
+      --max:1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="light"]{
+      --bg:#f5f7ff;
+      --panel: rgba(0,0,0,.045);
+      --panel2: rgba(0,0,0,.07);
+      --text: rgba(10,14,26,.92);
+      --muted: rgba(10,14,26,.72);
+      --muted2: rgba(10,14,26,.56);
+      --border: rgba(10,14,26,.14);
+      --shadow: 0 18px 60px rgba(20,24,40,.14);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 18% -10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 85% 0%, rgba(51,214,255,.25), transparent 58%),
+        radial-gradient(900px 700px at 60% 120%, rgba(72,213,151,.16), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+      letter-spacing:.1px;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Top bar */
+    .top{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0));
+      border-bottom:1px solid var(--border);
+    }
+    [data-theme="light"] .top{
+      background: linear-gradient(to bottom, rgba(245,247,255,.88), rgba(245,247,255,0));
+    }
+    .top-inner{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:280px}
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: conic-gradient(from 220deg, var(--a), var(--b), var(--c), var(--a));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    [data-theme="light"] .logo{border:1px solid rgba(0,0,0,.12)}
+    .brand h1{font-size:14px; margin:0; font-weight:750; line-height:1.15}
+    .brand p{margin:0; font-size:12px; color:var(--muted2)}
+
+    .nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+    .nav a{
+      text-decoration:none;
+      font-size:12.5px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+    .nav a:hover{color:var(--text); border-color:var(--border); background:var(--panel)}
+    .nav a.active{
+      color:var(--text);
+      border-color:rgba(124,92,255,.45);
+      background: linear-gradient(90deg, rgba(124,92,255,.18), rgba(51,214,255,.10));
+    }
+
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:12.5px;
+      cursor:pointer;
+      transition:.18s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-1px); background:var(--panel2)}
+    .kbd{font-family:var(--mono); font-size:11px; color:var(--muted2)}
+
+    /* Hero */
+    header.hero{padding:34px 0 14px}
+    .hero-grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; align-items:stretch}
+    @media (max-width: 940px){
+      .hero-grid{grid-template-columns:1fr}
+      .brand{min-width:auto}
+      .nav{display:none}
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    [data-theme="light"] .hero-card{
+      background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.03));
+    }
+    .hero-main{padding:22px 22px 20px}
+    .pill-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.12);
+      color:var(--muted);
+    }
+    [data-theme="light"] .pill{background:rgba(255,255,255,.85)}
+    .hero-title{
+      margin:0 0 10px;
+      font-size:34px;
+      line-height:1.12;
+      letter-spacing:-.3px;
+    }
+    .hero-sub{margin:0 0 14px; color:var(--muted); font-size:14.5px; max-width: 70ch}
+    .hero-meta{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px}
+    .meta{
+      border:1px solid var(--border);
+      background:var(--panel);
+      border-radius:14px;
+      padding:10px 12px;
+      min-width: 180px;
+      flex: 1;
+    }
+    .meta .k{font-size:12px; color:var(--muted2); margin-bottom:3px}
+    .meta .v{font-weight:740; font-size:13.5px}
+
+    .hero-side{padding:18px}
+    .side-title{margin:0 0 10px; font-size:14px}
+    .list{display:grid; gap:10px}
+    .item{
+      border:1px solid var(--border);
+      background:var(--panel);
+      border-radius:16px;
+      padding:12px;
+    }
+    .item b{display:block; font-size:12.8px}
+    .item span{display:block; color:var(--muted); font-size:12.5px; margin-top:4px}
+
+    /* Sections */
+    section{padding:18px 0}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin:10px 0 14px}
+    .section-head h2{margin:0; font-size:20px; letter-spacing:-.2px}
+    .section-head p{margin:0; color:var(--muted); font-size:13px; max-width: 72ch}
+
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px}
+    .card{
+      grid-column: span 6;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    [data-theme="light"] .card{box-shadow: 0 10px 30px rgba(20,24,40,.08)}
+    .card h3{margin:0 0 8px; font-size:15px}
+    .card p{margin:0; color:var(--muted); font-size:13.5px}
+    .card ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px}
+    .card li{margin:6px 0}
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tag{
+      font-size:11.5px;
+      padding:5px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background:rgba(0,0,0,.10);
+    }
+    [data-theme="light"] .tag{background:rgba(255,255,255,.75)}
+    @media (max-width: 900px){
+      .card{grid-column: span 12}
+      .section-head{flex-direction:column; align-items:flex-start}
+    }
+
+    /* Callout */
+    .callout{
+      border:1px solid rgba(124,92,255,.45);
+      background: linear-gradient(90deg, rgba(124,92,255,.16), rgba(51,214,255,.08));
+      border-radius:var(--r2);
+      padding:16px;
+      color:var(--muted);
+    }
+    .callout b{color:var(--text)}
+
+    /* Charts */
+    .chart-card{grid-column: span 12}
+    .charts{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){ .charts{grid-template-columns:1fr} }
+
+    .svgbox{
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.08);
+      border-radius:16px;
+      padding:12px;
+      overflow:hidden;
+    }
+    [data-theme="light"] .svgbox{background: rgba(255,255,255,.75)}
+    .svghead{display:flex; justify-content:space-between; gap:10px; align-items:flex-end; margin-bottom:8px}
+    .svghead b{font-size:13.5px}
+    .svghead span{font-size:12px; color:var(--muted2)}
+
+    .legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; color:var(--muted); font-size:12.5px}
+    .dot{width:10px; height:10px; border-radius:999px; display:inline-block; margin-right:8px; vertical-align:middle}
+
+    /* Footer */
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted2);
+      font-size:12.5px;
+      border-top:1px solid var(--border);
+      margin-top:18px;
+    }
+    .footgrid{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 760px){ .footgrid{grid-template-columns:1fr} }
+
+    /* Small helper */
+    .mini{font-size:12px; color:var(--muted2)}
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div class="top">
+    <div class="wrap">
+      <div class="top-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Keemiatööstus: maailm • Euroopa • Eesti</h1>
+            <p>6 põhiteemat + graafikud ja diagrammid</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navigeerimine">
+          <a href="#maailm">Maailm</a>
+          <a href="#euroopa">Euroopa</a>
+          <a href="#eesti">Eesti</a>
+          <a href="#silmet">NPM Silmet</a>
+          <a href="#trendid">Tulevik</a>
+          <a href="#riskid">Riskid</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn" id="themeBtn" type="button" title="Teema vahetamine">
+            Teema <span class="kbd">T</span>
+          </button>
+          <a class="btn" href="#top" title="Üles">
+            Üles <span class="kbd">↑</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="hero-main">
+              <div class="pill-row">
+                <span class="pill">Keemiatööstus</span>
+                <span class="pill">Majandus • Tehnoloogia</span>
+                <span class="pill">Regulatsioon • Keskkond</span>
+              </div>
+
+              <h2 class="hero-title">Kuidas keemiatööstus töötab ja miks see muutub</h2>
+              <p class="hero-sub">
+                Siin lehel on selge ülevaade: globaalne pilt, Euroopa eripära, Eesti kontekst,
+                NPM Silmeti näide, peamised trendid ning keskkonna- ja ohutusriskid.
+              </p>
+
+              <div class="hero-meta">
+                <div class="meta">
+                  <div class="k">Fookus</div>
+                  <div class="v">tootmine • tarneahelad • konkurents</div>
+                </div>
+                <div class="meta">
+                  <div class="k">Mõjutajad</div>
+                  <div class="v">energia • nõudlus • regulatsioon</div>
+                </div>
+                <div class="meta">
+                  <div class="k">Juhtumiuuring</div>
+                  <div class="v">NPM Silmet (Sillamäe)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-side">
+              <p class="side-title"><b>Struktuur (6 teemat)</b></p>
+              <div class="list">
+                <div class="item"><b>1) Maailm</b><span>turu ulatus, Aasia roll, peamised ajurid</span></div>
+                <div class="item"><b>2) Euroopa</b><span>energia, REACH/CLP, konkurentsivõime</span></div>
+                <div class="item"><b>3) Eesti</b><span>piirkondlikkus, energiaside, ümberkujundus</span></div>
+                <div class="item"><b>4) NPM Silmet</b><span>profiil, tehnoloogia, rahvusvaheline seotus</span></div>
+                <div class="item"><b>5) Tulevik</b><span>dekarboniseerimine, digitaliseerimine, materjalid</span></div>
+                <div class="item"><b>6) Riskid</b><span>heited, jäätmed, avariid, ohutuskultuur</span></div>
+              </div>
+              <p class="mini" style="margin-top:12px">
+                Tipp: vajuta <span class="kbd">T</span>, et vahetada tumedat/heledat teemat.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1) Maailm -->
+    <section id="maailm">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>1. Keemiatööstus maailmas</h2>
+            <p>Keemiatööstus on “baasinfrastruktuur” paljudele sektoritele: energia, transport, ehitus, farmaatsia ja elektroonika.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Majanduslik roll</h3>
+            <p>
+              Tööstus toodab tooraineid ja vahetooteid ning erikemikaale, mis on vajalikud igapäevastes tarbekaupades
+              ja kõrgtehnoloogias. Turu tsüklilisus on seotud energiahindade, nõudluse ja tarneahelate stabiilsusega.
+            </p>
+            <div class="tagrow">
+              <span class="tag">baaskeemia</span>
+              <span class="tag">polümeerid</span>
+              <span class="tag">erikemikaalid</span>
+              <span class="tag">kriitilised materjalid</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tootmise nihkumine Aasiasse</h3>
+            <p>
+              Viimastel kümnenditel on tootmisvõimsused ja investeeringud tugevnenud Aasias (eriti Hiinas),
+              mis mõjutab hinnataset ja konkurentsi teistes piirkondades.
+            </p>
+            <ul>
+              <li>uute võimsuste koondumine</li>
+              <li>mõju globaalsetele hindadele</li>
+              <li>surve traditsioonilistele tootmispiirkondadele</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Peamised ajurid</h3>
+            <ul>
+              <li><b>Energia ja tooraine</b>: kulubaas sõltub otseselt energia hinnast.</li>
+              <li><b>Regulatsioon</b>: ohutus- ja keskkonnanõuete karmistumine.</li>
+              <li><b>Innovatsioon</b>: kasv spetsialiseeritud ja kõrgema lisandväärtusega toodetes.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Kõrgema lisandväärtusega segmendid</h3>
+            <p>
+              Kiiremini arenevad valdkonnad, kus on oluline kvaliteet ja tehniline tase: elektroonikakemikaalid,
+              funktsionaalsed materjalid ning kriitiliste metallide kasutus rohetehnoloogiates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Euroopa -->
+    <section id="euroopa">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>2. Euroopa: konkurentsivõime ja regulatsioon</h2>
+            <p>Euroopa keemiatööstus on tugev, kuid kulusurve (energia) ja nõuete kasv (ohutus/keskkond) muudavad strateegiaid.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Struktuur ja tööstusbaas</h3>
+            <p>
+              Euroopa tootmine hõlmab nii baaskeemiat kui ka erikemikaale ja farmaatsia lähteaineid.
+              Paljud väärtusahelad on integreeritud (tooraine → vahetooted → lõpptooted).
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Energia kui kulukriitiline tegur</h3>
+            <ul>
+              <li>paljud protsessid on energiaintensiivsed ja pidevrežiimis</li>
+              <li>hindade volatiilsus mõjutab marginaale ja investeeringuid</li>
+              <li>võrreldes odavama energiaga piirkondadega on konkurents tihe</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>REACH/CLP ja rohepööre</h3>
+            <p>
+              Tugev regulatiivne raamistik parandab ohutust ja läbipaistvust, kuid tõstab vastavuskulusid.
+              Samal ajal kiirendab see puhtamate tehnoloogiate, asendusainete ja ringmajanduse lahenduste kasutuselevõttu.
+            </p>
+            <div class="tagrow">
+              <span class="tag">REACH</span>
+              <span class="tag">CLP</span>
+              <span class="tag">ESG</span>
+              <span class="tag">ringmajandus</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tarneahela haavatavus</h3>
+            <p>
+              Mõnede sisendite (vahetooted, kriitilised toormed, katalüsaatorid) puhul püsib sõltuvus impordist.
+              Seetõttu on fookuses mitmekesistamine, lepinguline kindlus ja riskijuhtimine.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:14px">
+          <b>Kokkuvõte:</b> Euroopa strateegia liigub suunas “vähem heidet, rohkem efektiivsust ja kõrgem lisandväärtus”.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Eesti -->
+    <section id="eesti">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>3. Eesti: piirkondlikkus ja ümberkujundus</h2>
+            <p>Eesti keemiatööstus on seotud energia- ja toorainebaasiga ning omab tugevat regionaalset mõõdet (sh Ida-Virumaa).</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Profiil</h3>
+            <p>
+              Eestis leidub nii energia- ja ressursisidemega tootmisi kui ka nišivaldkondi,
+              kus väärtus tuleb tehnoloogiast, kvaliteedist ja spetsiifilisest kompetentsist.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Peamised väljakutsed</h3>
+            <ul>
+              <li><b>Energiakulud</b> ja protsesside efektiivsus</li>
+              <li><b>Keskkonnanõuded</b> ja heidete vähendamine</li>
+              <li><b>Kadri- ja oskustarve</b>: ohutus, protsessijuhtimine, automaatika</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Miks Ida-Virumaa on oluline</h3>
+            <p>
+              Tootmise muutused mõjutavad regionaalset tööhõivet ja majandusstruktuuri.
+              Seetõttu on oluline, et investeeringud ja ümberõpe käiksid koos tööstuse moderniseerimisega.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Arengusuund</h3>
+            <p>
+              Praktikas tähendab see energiatõhusust, heidete kontrolli, uute toodete arendamist ning
+              tarneahelate stabiilsuse parandamist.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Silmet -->
+    <section id="silmet">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>4. Juhtumiuuring: NPM Silmet (Sillamäe)</h2>
+            <p>Näide ettevõttest, kus kohtuvad keerukad keemilised protsessid, rahvusvahelised tarneahelad ja kõrged ohutusnõuded.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Roll väärtusahelas</h3>
+            <p>
+              Ettevõtte profiil on seotud erimaterjalide ja kriitiliste metallide/ühenditega,
+              mis on olulised kõrgtehnoloogia ja rohetehnoloogiate jaoks.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Ajalooline kujunemine</h3>
+            <ul>
+              <li>väljakujunemine strateegiliste materjalide suunal</li>
+              <li>ümberstruktureerimine turumajanduse tingimustes</li>
+              <li>rahvusvaheline integreeritus ja standardite kasv</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Tehnoloogia ja kvaliteet</h3>
+            <p>
+              Tootmine eeldab protsesside ranget kontrolli, kvaliteedisüsteeme ja riskide maandamist.
+              Rahvusvaheline turu- ja standardiruum seab kõrge lati auditeerimisele ning dokumenteerimisele.
+            </p>
+            <div class="tagrow">
+              <span class="tag">kvaliteedisüsteem</span>
+              <span class="tag">protsessikontroll</span>
+              <span class="tag">auditid</span>
+              <span class="tag">jälgitavus</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Olulisemad riskid</h3>
+            <ul>
+              <li>toorme kättesaadavus ja hinnavolatiilsus</li>
+              <li>tarneahela geopoliitilised riskid</li>
+              <li>keskkonna- ja ohutusnõuete karmistumine</li>
+              <li>vajadus investeeringuteks puhtamatesse tehnoloogiatesse</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Trend -->
+    <section id="trendid">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>5. Tulevik ja trendid</h2>
+            <p>Suured märksõnad: dekarboniseerimine, digitaliseerimine, tarneahela vastupidavus ja uued materjalid.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Dekarboniseerimine</h3>
+            <ul>
+              <li>energiasääst ja protsesside moderniseerimine</li>
+              <li>alternatiivsed toormed ja ringlussevõtt</li>
+              <li>madalama jalajäljega tooted kui konkurentsieelis</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Digitaliseerimine ja automatiseerimine</h3>
+            <p>
+              Andmepõhine juhtimine, hoolduse prognoosimine, protsesside optimeerimine ja
+              (vajadusel) digitaalsed kaksikud parandavad efektiivsust ja vähendavad riske.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Tarneahelate “ümberdisain”</h3>
+            <ul>
+              <li>tarnijate ja marsruutide mitmekesistamine</li>
+              <li>lepinguline kindlus ja varude strateegia</li>
+              <li>jälgitavus ning vastavusnõuded</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Uued materjalid</h3>
+            <p>
+              Kasvavad valdkonnad: funktsionaalsed materjalid, kõrgjõudlusega polümeerid,
+              elektroonikakeemia ning rohetehnoloogiate tarvis vajalikud kriitilised komponendid.
+            </p>
+          </div>
+        </div>
+
+        <!-- Charts block (still inside "Tulevik", because user asked for graphs/diagrams) -->
+        <div class="grid" style="margin-top:14px">
+          <div class="card chart-card">
+            <h3>Graafikud ja diagrammid (illustratiivsed)</h3>
+            <p>
+              Allolevad visuaalid on selgitavad ja “õppe-eesmärgilised”: need näitavad, kuidas võiks kirjeldada
+              suhteid (nt ajurid, riskid, fookuse nihkumine) ilma täpseid statistilisi andmeid kasutamata.
+            </p>
+
+            <div class="charts">
+              <!-- SVG Bar chart -->
+              <div class="svgbox">
+                <div class="svghead">
+                  <b>Peamised mõjutegurid tööstuses</b>
+                  <span>relatiivne mõju (0–100)</span>
+                </div>
+
+                <svg viewBox="0 0 520 240" width="100%" height="240" role="img" aria-label="Tulpdiagramm: mõjutegurid">
+                  <!-- grid -->
+                  <g opacity="0.25">
+                    <line x1="60" y1="40" x2="500" y2="40" stroke="currentColor"/>
+                    <line x1="60" y1="90" x2="500" y2="90" stroke="currentColor"/>
+                    <line x1="60" y1="140" x2="500" y2="140" stroke="currentColor"/>
+                    <line x1="60" y1="190" x2="500" y2="190" stroke="currentColor"/>
+                  </g>
+
+                  <!-- axis -->
+                  <line x1="60" y1="200" x2="500" y2="200" stroke="currentColor" opacity="0.45"/>
+                  <line x1="60" y1="30" x2="60" y2="200" stroke="currentColor" opacity="0.45"/>
+
+                  <!-- labels -->
+                  <g fill="currentColor" opacity="0.70" font-size="12">
+                    <text x="10" y="44">100</text>
+                    <text x="18" y="94">75</text>
+                    <text x="18" y="144">50</text>
+                    <text x="18" y="194">25</text>
+                  </g>
+
+                  <!-- bars (animated via JS by scaling width) -->
+                  <g font-size="12" fill="currentColor">
+                    <text x="70" y="66" opacity="0.78">Energia hind</text>
+                    <rect x="200" y="52" width="0" height="20" rx="10" fill="url(#g1)" data-w="270"></rect>
+                    <text x="480" y="66" text-anchor="end" opacity="0.70">90</text>
+
+                    <text x="70" y="116" opacity="0.78">Regulatsioon</text>
+                    <rect x="200" y="102" width="0" height="20" rx="10" fill="url(#g2)" data-w="240"></rect>
+                    <text x="480" y="116" text-anchor="end" opacity="0.70">80</text>
+
+                    <text x="70" y="166" opacity="0.78">Tarneahela risk</text>
+                    <rect x="200" y="152" width="0" height="20" rx="10" fill="url(#g3)" data-w="210"></rect>
+                    <text x="480" y="166" text-anchor="end" opacity="0.70">70</text>
+
+                    <text x="70" y="216" opacity="0.78">Innovatsioon</text>
+                    <rect x="200" y="202" width="0" height="20" rx="10" fill="url(#g4)" data-w="180" transform="translate(0,-20)"></rect>
+                    <text x="480" y="216" text-anchor="end" opacity="0.70">60</text>
+                  </g>
+
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#7c5cff"/><stop offset="100%" stop-color="#33d6ff"/>
+                    </linearGradient>
+                    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#33d6ff"/><stop offset="100%" stop-color="#48d597"/>
+                    </linearGradient>
+                    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#ffcc66"/><stop offset="100%" stop-color="#7c5cff"/>
+                    </linearGradient>
+                    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#48d597"/><stop offset="100%" stop-color="#33d6ff"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div class="legend">
+                  <span><i class="dot" style="background:var(--a)"></i>kõrge mõju</span>
+                  <span><i class="dot" style="background:var(--c)"></i>tehnoloogiline areng</span>
+                  <span><i class="dot" style="background:var(--d)"></i>riskid ja volatiilsus</span>
+                </div>
+              </div>
+
+              <!-- Donut / ring diagram -->
+              <div class="svgbox">
+                <div class="svghead">
+                  <b>Fookuse jaotus (lihtsustatud)</b>
+                  <span>strateegiline rõhk</span>
+                </div>
+
+                <svg viewBox="0 0 520 240" width="100%" height="240" role="img" aria-label="Rõngasdiagramm: fookuse jaotus">
+                  <!-- donut background -->
+                  <g transform="translate(140,120)">
+                    <circle r="72" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="22"></circle>
+
+                    <!-- segments; stroke-dasharray: portion / total (approx 452 circumference for r=72) -->
+                    <!-- Dekarboniseerimine 35% -->
+                    <circle r="72" fill="none" stroke="#48d597" stroke-width="22"
+                            stroke-linecap="round"
+                            stroke-dasharray="158 452"
+                            transform="rotate(-90)"></circle>
+
+                    <!-- Digitaliseerimine 25% -->
+                    <circle r="72" fill="none" stroke="#33d6ff" stroke-width="22"
+                            stroke-linecap="round"
+                            stroke-dasharray="113 452"
+                            stroke-dashoffset="-158"
+                            transform="rotate(-90)"></circle>
+
+                    <!-- Tarneahela vastupidavus 25% -->
+                    <circle r="72" fill="none" stroke="#7c5cff" stroke-width="22"
+                            stroke-linecap="round"
+                            stroke-dasharray="113 452"
+                            stroke-dashoffset="-271"
+                            transform="rotate(-90)"></circle>
+
+                    <!-- Ohutus ja riskijuhtimine 15% -->
+                    <circle r="72" fill="none" stroke="#ffcc66" stroke-width="22"
+                            stroke-linecap="round"
+                            stroke-dasharray="68 452"
+                            stroke-dashoffset="-384"
+                            transform="rotate(-90)"></circle>
+
+                    <text x="0" y="-6" text-anchor="middle" fill="currentColor" opacity="0.85" font-size="14" font-weight="700">
+                      Strateegia
+                    </text>
+                    <text x="0" y="16" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="12">
+                      rõhk valdkondadele
+                    </text>
+                  </g>
+
+                  <!-- legend on right -->
+                  <g transform="translate(270,58)" fill="currentColor" font-size="13">
+                    <g opacity="0.78">
+                      <rect x="0" y="0" width="12" height="12" rx="3" fill="#48d597"></rect>
+                      <text x="20" y="11">Dekarboniseerimine — 35%</text>
+
+                      <rect x="0" y="28" width="12" height="12" rx="3" fill="#33d6ff"></rect>
+                      <text x="20" y="39">Digitaliseerimine — 25%</text>
+
+                      <rect x="0" y="56" width="12" height="12" rx="3" fill="#7c5cff"></rect>
+                      <text x="20" y="67">Tarneahela vastupidavus — 25%</text>
+
+                      <rect x="0" y="84" width="12" height="12" rx="3" fill="#ffcc66"></rect>
+                      <text x="20" y="95">Ohutus & riskijuhtimine — 15%</text>
+                    </g>
+
+                    <text x="0" y="132" opacity="0.58" font-size="12">
+                      Märkus: diagramm on illustratiivne.
+                    </text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6) Riskid -->
+    <section id="riskid">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>6. Keskkonna- ja ohutusriskid</h2>
+            <p>Keemiatööstus eeldab süsteemset riskijuhtimist: heited, jäätmed, avariiohud ning ohutuskultuur.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Riski tüübid</h3>
+            <ul>
+              <li><b>Õhk</b>: lenduvad orgaanilised ühendid, tolm, gaasid; puhastussüsteemid ja monitooring.</li>
+              <li><b>Vesi ja pinnas</b>: lekked, reostus; kogumissüsteemid ja kontroll.</li>
+              <li><b>Jäätmed</b>: ohtlikud komponendid; korrektne ladustamine ja käitlus.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Avariide ennetamine</h3>
+            <ul>
+              <li>protsessiohutus: barjäärid, interlock’id, alarmsüsteemid</li>
+              <li>regulaarsed auditid ja riskianalüüsi uuendamine</li>
+              <li>hooldus, koolitus ja õppused (inimfaktori vähendamine)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Regulatiivne vastavus</h3>
+            <p>
+              Euroopa ohutus- ja keskkonnaraamistik rõhutab dokumenteerimist, märgistamist, järelvalvet ja
+              heitmete/jäätmete kontrolli. Praktikas tähendab see protseduuride, mõõtmiste ja aruandluse distsipliini.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Ohutuskultuur</h3>
+            <p>
+              Kõige “odavam” riskimaandus ei ole seadmete lisamine, vaid järjepidev töökorraldus:
+              reeglite järgimine, tööloa süsteemid, selge vastutus ja pidev koolitamine.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:14px">
+          <b>Lõppsõnum:</b> keemiatööstuse tulevik sõltub sellest, kui hästi suudetakse ühendada
+          konkurentsivõime, innovatsioon ning mõõdetav keskkonna- ja ohutusriskide vähendamine.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="footgrid">
+          <div>
+            <b>Lehe ülesehitus</b><br />
+            6 põhiteemat, lisaks “Graafikud ja diagrammid” plokk visuaalseks kokkuvõtteks.
+          </div>
+          <div>
+            <b>Soovid veel paremaks?</b><br />
+            Võin lisada: ajajoone, “sõnastiku” (mõisted), rohkem interaktiivsust (nt filtrid ja kokkuvõttekastid).
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.body;
+
+    function setTheme(t){
+      root.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+    }
+    const saved = localStorage.getItem('theme');
+    if(saved) setTheme(saved);
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+
+    // Keyboard shortcut: T
+    window.addEventListener('keydown', (e) => {
+      if(e.key.toLowerCase() === 't'){
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+      }
+    });
+
+    // Active nav highlighting
+    const links = Array.from(document.querySelectorAll('.nav a'));
+    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          links.forEach(a => a.classList.remove('active'));
+          const id = '#' + entry.target.id;
+          const active = links.find(a => a.getAttribute('href') === id);
+          if(active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0.01 });
+
+    targets.forEach(t => io.observe(t));
+
+    // Animate bar widths in the SVG (simple, no libraries)
+    function animateBars(){
+      const rects = document.querySelectorAll('svg rect[data-w]');
+      rects.forEach((r) => {
+        const target = Number(r.getAttribute('data-w') || '0');
+        let w = 0;
+        const step = Math.max(2, Math.round(target / 60));
+        const tick = () => {
+          w = Math.min(target, w + step);
+          r.setAttribute('width', String(w));
+          if (w < target) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+    // run when charts are near viewport
+    const charts = document.querySelector('section#trendid');
+    if(charts){
+      const chartObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            animateBars();
+            chartObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      chartObserver.observe(charts);
+    } else {
+      animateBars();
+    }
+  </script>
+</body>
+</html>
